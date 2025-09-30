@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Room Scheduler - Admin Dashboard</title>
+  <link rel="stylesheet" href="static/css/sidebar.css">
+  <link rel="stylesheet" href="static/css/admin.css">
+
+  <!-- Axios first -->
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+
+
+  <style>
+    /* Simple overlay style */
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #333;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🔄 Loading overlay -->
+  <div id="loading-overlay">Checking authentication...</div>
+
+  <div class="layout" style="display:none" id="dashboard">
+    <aside class="sidebar">
+      <h3>Admin</h3>
+      <ul>
+        <li><a href="#" data-module="users">Manage Users</a></li>
+        <li><a href="#" data-logout>Logout</a></li>
+      </ul>
+    </aside>
+    <main class="content" id="module-content">
+      <h2>Welcome Admin</h2>
+    </main>
+  </div>
+ 
+  <!-- Import your modules -->
+  <script type="module">
+    import { requireAuth, logout, loadModule } from "./static/js/main.js";
+
+    async function init() {
+      const ok = await requireAuth("admin");
+      if (!ok) return; // if unauthorized, requireAuth handles redirect
+
+      // ✅ Hide loading and show dashboard
+      document.getElementById("loading-overlay").style.display = "none";
+      document.getElementById("dashboard").style.display = "flex";
+
+      // Setup sidebar events
+      document.querySelector('[data-module="users"]').addEventListener("click", () => loadModule("users"));
+      document.querySelector('[data-logout]').addEventListener("click", logout);
+    }
+
+    init();
+  </script>
+  
+</body>
+</html>

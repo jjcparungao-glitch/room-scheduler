@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Scheduler - Teacher Dashboard</title>
+  <link rel="stylesheet" href="static/css/sidebar.css">
+
+  <!-- Axios first -->
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+
+  <style>
+    /* Loading overlay */
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #333;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🔄 Loading overlay -->
+  <div id="loading-overlay">Checking authentication...</div>
+
+  <!-- Hidden until auth passes -->
+  <div class="layout" style="display:none" id="dashboard">
+    <aside class="sidebar">
+      <h3>Teacher</h3>
+      <ul>
+        <li><a href="#" id="logout-link">Logout</a></li>
+      </ul>
+    </aside>
+    <main class="content" id="module-content">
+      <h2>Welcome Teacher</h2>
+      <p>No modules yet.</p>
+    </main>
+  </div>
+
+  <!-- Import app logic -->
+  <script type="module">
+    import { requireAuth, logout } from "./static/js/main.js";
+
+    async function init() {
+      const ok = await requireAuth("teacher");
+      if (!ok) return; // ❌ auto-redirected if unauthorized
+
+      // ✅ Hide loader, show dashboard
+      document.getElementById("loading-overlay").style.display = "none";
+      document.getElementById("dashboard").style.display = "flex";
+
+      // Logout binding
+      document.getElementById("logout-link").addEventListener("click", (e) => {
+        e.preventDefault();
+        logout();
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>

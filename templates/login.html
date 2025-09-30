@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Room Scheduler - Login Page</title>
+  <link rel="stylesheet" href="static/css/login.css"> 
+
+  <!-- Axios first -->
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <h2>Login</h2>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input 
+            id="username" 
+            type="text" 
+            placeholder="Enter your username" 
+            required 
+            aria-describedby="error-message"
+          >
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input 
+            id="password" 
+            type="password" 
+            placeholder="Enter your password" 
+            required 
+            aria-describedby="error-message"
+          >
+        </div>
+        <div id="error-message" class="error-message" role="alert" aria-live="polite"></div>
+        <button type="submit" class="btn btn-primary" id="login-btn">
+          <span class="btn-text">Login</span>
+          <span class="btn-loading" style="display: none;">Logging in...</span>
+        </button>
+      </form>
+      <p class="footer-note">Don't have an account? Contact your administrator.</p>
+    </div>
+  </div>
+
+  <!-- Import app logic -->
+  <script type="module">
+    import { login } from "./static/js/main.js";
+
+    // Auto-redirect if already logged in
+    if (localStorage.getItem("token")) {
+      const role = localStorage.getItem("role");
+      if (role === "admin") window.location = "admin.html";
+      else if (role === "teacher") window.location = "teacher.html";
+    }
+
+    // Bind login handler
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      login();
+    });
+  </script>
+</body>
+</html>

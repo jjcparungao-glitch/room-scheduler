@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const token = localStorage.getItem("token");
+      const role = localStorage.getItem("role");
+
+      if (!token || !role) {
+        // Not logged in
+        window.location = "login.html";
+      } else if (role === "admin") {
+        window.location = "admin.html";
+      } else if (role === "teacher") {
+        window.location = "teacher.html";
+      } else {
+        // Fallback if role is unexpected
+        window.location = "login.html";
+      }
+    });
+  </script>
+</head>
+<body>
+  <p>Redirecting...</p>
+</body>
+</html>
